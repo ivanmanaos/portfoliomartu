@@ -1,0 +1,531 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', system-ui, sans-serif;
+    background-color: #FFFFFF;
+    color: #111111;
+    line-height: 1.4;
+}
+
+/* Animations */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* Navbar */
+.navbar {
+    position: sticky;
+    top: 0;
+    background-color: #C0C8DA;
+    height: 56px;
+    z-index: 1000;
+    border-bottom: 1px solid rgba(17, 17, 17, 0.1);
+}
+
+.navbar-container {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 0 48px;
+    height: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.navbar-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.navbar-icon {
+    width: 12px;
+    height: 12px;
+}
+
+.navbar-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: #111111;
+}
+
+.navbar-right {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+}
+
+.navbar-link {
+    font-size: 13px;
+    color: #111111;
+    text-decoration: none;
+    transition: opacity 0.2s ease;
+}
+
+.navbar-link:hover {
+    opacity: 0.7;
+}
+
+/* Main Content */
+.main-content {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 0 48px;
+}
+
+/* Hero Section */
+.hero {
+    display: flex;
+    gap: 48px;
+    padding-top: 32px;
+    animation: fadeIn 0.8s ease-out;
+}
+
+.hero-left {
+    flex: 0 0 34%;
+}
+
+.hero-image {
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+    border-radius: 4px;
+    transition: transform 0.3s ease;
+}
+
+.hero-image:hover {
+    transform: scale(1.02);
+}
+
+.hero-right {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.hero-title {
+    font-size: 32px;
+    font-weight: 800;
+    line-height: 1.1;
+    color: #111111;
+}
+
+.hero-divider {
+    height: 2px;
+    width: 100%;
+    background-color: #111111;
+    margin-top: 16px;
+    margin-bottom: 16px;
+}
+
+.hero-description {
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* Sobre Mí */
+.sobre-mi {
+    margin-top: 40px;
+    animation: fadeInUp 0.8s ease-out 0.2s both;
+}
+
+.section-title {
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 16px;
+    color: #111111;
+}
+
+.sobre-mi-container {
+    background-color: #899EC5;
+    border-radius: 10px;
+    padding: 24px;
+}
+
+.sobre-mi-text {
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.sobre-mi-text + .sobre-mi-text {
+    margin-top: 16px;
+}
+
+/* Proyectos */
+.proyectos {
+    margin-top: 48px;
+    animation: fadeInUp 0.8s ease-out 0.3s both;
+}
+
+.proyectos-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 16px;
+}
+
+.project-card {
+    background-color: #899EC5;
+    border-radius: 18px;
+    padding: 24px;
+    box-shadow: 0 6px 10px rgba(0, 0, 0, 0.15);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.project-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+
+.project-logo {
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 16px;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.project-logo-img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+/* VeterinarIA Logo */
+.veterinaria-logo {
+    background: transparent;
+    padding: 0;
+    height: 80px;
+    font-size: 18px;
+    font-weight: 700;
+    gap: 4px;
+}
+
+.logo-text-white {
+    color: #FFFFFF;
+}
+
+.logo-text-blue {
+    color: #B8E0FF;
+}
+
+/* Sharkarts Logo */
+.sharkarts-logo {
+    background-color: transparent;
+    position: relative;
+    flex-direction: column;
+    padding: 0;
+    height: 80px;
+}
+
+.checkered-pattern {
+    width: 100%;
+    height: 6px;
+    background: repeating-linear-gradient(
+        90deg,
+        #FFFFFF 0px,
+        #FFFFFF 8px,
+        #111111 8px,
+        #111111 16px
+    );
+    position: absolute;
+    left: 0;
+}
+
+.checkered-pattern.top {
+    top: 0;
+}
+
+.checkered-pattern.bottom {
+    bottom: 0;
+}
+
+.sharkarts-logo .logo-text {
+    color: #FFFFFF;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    z-index: 1;
+}
+
+/* GlowTap Logo */
+.glowtap-logo {
+    background-color: transparent;
+    flex-direction: column;
+    gap: 6px;
+    padding: 0;
+    height: 80px;
+}
+
+.logo-text-glow {
+    font-size: 18px;
+    font-weight: 700;
+    background: linear-gradient(90deg, #FF6B6B, #FFD93D, #6BCB77, #4D96FF);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.hexagon-icon {
+    width: 32px;
+    height: 32px;
+    background-color: #8B95B0;
+    clip-path: polygon(30% 0%, 70% 0%, 100% 50%, 70% 100%, 30% 100%, 0% 50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.color-circles {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2px;
+}
+
+.circle {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+}
+
+.circle.red {
+    background-color: #FF6B6B;
+}
+
+.circle.yellow {
+    background-color: #FFD93D;
+}
+
+.circle.green {
+    background-color: #6BCB77;
+}
+
+.circle.blue {
+    background-color: #4D96FF;
+}
+
+.project-title {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+
+.project-subtitle {
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 12px;
+    opacity: 0.8;
+}
+
+.project-description {
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+/* Habilidades */
+.habilidades {
+    margin-top: 56px;
+    animation: fadeInUp 0.8s ease-out 0.4s both;
+}
+
+.habilidades-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 16px;
+}
+
+.habilidad-column {
+    display: flex;
+    flex-direction: column;
+}
+
+.habilidad-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.habilidad-icon {
+    width: 20px;
+    height: 20px;
+}
+
+.habilidad-title {
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.pills-container {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.pill {
+    background-color: #D2D6E3;
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 13px;
+    display: inline-flex;
+    align-self: flex-start;
+    transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.pill:hover {
+    transform: scale(1.05);
+    background-color: #BEC6D9;
+}
+
+/* Contacto */
+.contacto {
+    margin-top: 56px;
+    margin-bottom: 64px;
+    animation: fadeInUp 0.8s ease-out 0.5s both;
+}
+
+.contacto-container {
+    display: flex;
+    justify-content: center;
+    gap: 48px;
+    margin-top: 16px;
+}
+
+.contacto-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.contacto-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.contacto-icon:hover {
+    transform: scale(1.1);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.gmail-icon {
+    background-color: #EA4335;
+}
+
+.linkedin-icon {
+    background-color: #0A66C2;
+}
+
+.contacto-text {
+    font-size: 14px;
+    font-weight: 500;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+    .navbar-container {
+        padding: 0 24px;
+    }
+
+    .navbar-right {
+        gap: 16px;
+    }
+
+    .navbar-link {
+        font-size: 12px;
+    }
+
+    .main-content {
+        padding: 0 24px;
+    }
+
+    .hero {
+        flex-direction: column;
+        gap: 24px;
+    }
+
+    .hero-left {
+        flex: none;
+        width: 100%;
+    }
+
+    .hero-image {
+        max-width: 280px;
+        margin: 0 auto;
+        display: block;
+    }
+
+    .hero-title {
+        font-size: 28px;
+    }
+
+    .proyectos-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .habilidades-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+    }
+
+    .contacto-container {
+        flex-direction: column;
+        align-items: center;
+        gap: 24px;
+    }
+}
+
+@media (max-width: 600px) {
+    .navbar-container {
+        padding: 0 16px;
+    }
+
+    .navbar-right {
+        gap: 12px;
+    }
+
+    .navbar-link {
+        font-size: 11px;
+    }
+
+    .main-content {
+        padding: 0 16px;
+    }
+
+    .hero-title {
+        font-size: 24px;
+    }
+}
